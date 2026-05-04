@@ -1,0 +1,237 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1d2671, #c33764);
+  padding: 20px;
+}
+
+.container {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 25px;
+  color: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  font-size: 16px;
+}
+
+.search-box button {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: white;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  transform: scale(1.05);
+}
+
+/* Weather Card */
+.weather-card {
+  text-align: center;
+}
+
+.top p {
+  color: #ddd;
+  margin-top: 5px;
+}
+
+.main-weather {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 25px 0;
+  gap: 15px;
+}
+
+.main-weather img {
+  width: 90px;
+}
+
+.main-weather h1 {
+  font-size: 55px;
+}
+
+.main-weather p {
+  font-size: 18px;
+  color: #eee;
+}
+
+/* Details */
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.box {
+  background: rgba(255,255,255,0.15);
+  padding: 15px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.box span {
+  font-size: 24px;
+}
+
+.box h3 {
+  margin: 8px 0 4px;
+  font-size: 18px;
+}
+
+.box p {
+  font-size: 13px;
+  color: #ddd;
+}
+
+/* Forecast */
+.forecast {
+  margin-top: 30px;
+}
+
+.forecast h3 {
+  margin-bottom: 15px;
+}
+
+.forecast-cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.day-card {
+  flex: 1;
+  background: rgba(255,255,255,0.15);
+  padding: 12px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.day-card:hover {
+  transform: translateY(-5px);
+}
+
+.day-card img {
+  width: 40px;
+  margin: 8px 0;
+}
+
+.day-card h4 {
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .container {
+    width: 100%;
+  }
+
+  .forecast-cards {
+    flex-wrap: wrap;
+  }
+
+  .day-card {
+    min-width: 70px;
+  }
+
+  .weather-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Add this updated CSS to make your JS work perfectly */
+
+.weather {
+  display: none;
+}
+
+.error {
+  display: none;
+  text-align: center;
+  font-size: 18px;
+  margin-top: 20px;
+  color: #ffb3b3;
+  font-weight: 500;
+}
+
+/* Weather icon animation */
+.weather-icon {
+  width: 90px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Floating effect */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Search button click effect */
+.search-box button:active {
+  transform: scale(0.95);
+}
+
+/* Input focus */
+.search-box input:focus {
+  box-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+/* Smooth card transition */
+.weather-card,
+.forecast,
+.error {
+  transition: all 0.4s ease;
+}
+
+/* Better mobile */
+@media (max-width: 500px) {
+  .main-weather {
+    flex-direction: column;
+  }
+
+  .main-weather h1 {
+    font-size: 42px;
+  }
+
+  .forecast-cards {
+    justify-content: center;
+  }
+}
